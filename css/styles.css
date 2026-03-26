@@ -1,0 +1,239 @@
+/* 0) Reset mínimo + variables */
+:root{
+  --bg: #0b0f1a;
+  --surface: rgba(255,255,255,.04);
+  --border: red;
+  --text: #e9eefc;
+
+  --container: 1100px;
+  --radius: 16px;
+}
+
+*{ box-sizing: border-box; }
+body{
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 20% 0%, rgba(0,255,255,.10), transparent 60%),
+              radial-gradient(900px 500px at 90% 10%, rgba(0,255,150,.08), transparent 55%),
+              var(--bg);
+}
+
+/* 1) Contenedor (ancho profesional) */
+.container{
+  width: min(100% - 32px, var(--container));
+  margin: 0 auto;
+}
+
+/* 2) Header básico */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11, 15, 26, .75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+}
+
+/* Placeholder visual para ver cajas (temporal en clase) */
+.brand, .nav,
+.hero-left, .hero-right,
+.section-head, .benefits-grid,
+.services-grid, .testimonial-box,
+.cta-left, .cta-right,
+.footer-inner{
+  border: 1px dashed rgba(255,255,255,.18);
+  border-radius: 12px;
+  min-height: 44px;
+}
+
+/* 3) Secciones */
+.section{
+  padding: 56px 0;
+}
+.hero{
+  padding: 44px 0 20px;
+}
+.hero-grid{
+  display: grid;
+  gap: 16px;
+}
+.site-footer{
+  border-top: 1px solid var(--border);
+  padding: 18px 0;
+  background: rgba(0,0,0,.20);
+}
+
+/* Responsive: a partir de 720px armamos columnas */
+@media (min-width: 720px){
+  .hero-grid{
+    grid-template-columns: 1.3fr 1fr; /* izquierda más grande */
+    align-items: center;
+  }
+
+  .cta-grid{
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+}
+
+/* Responsive: a partir de 1024px damos más aire */
+@media (min-width: 1024px){
+  .section{ padding: 68px 0; }
+  .hero{ padding: 60px 0 30px; }
+}
+
+/* ===== Menú plano (desktop) ===== */
+
+.brand{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.brand-mark{
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(0,255,255,.25), rgba(0,255,150,.18));
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 18px rgba(0,0,0,.35);
+}
+
+.brand-name{
+  font-size: 1.05rem;
+  letter-spacing: .2px;
+}
+
+.nav{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav a{
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: rgba(233,238,252,.80);
+}
+
+.nav a:hover,
+.nav a:focus-visible{
+  outline: none;
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+}
+
+.nav-cta{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.04);
+}
+
+/* ===== Menú responsive ===== */
+
+.header-inner{
+  position: relative; /* para el menú dropdown en móvil */
+}
+
+/* Botón hamburguesa */
+.nav-toggle{
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.04);
+  cursor: pointer;
+}
+
+.nav-toggle:focus-visible{
+  outline: 2px solid rgba(0,255,255,.35);
+  outline-offset: 2px;
+}
+
+.nav-toggle .bar{
+  height: 2px;
+  width: 20px;
+  background: rgba(233,238,252,.85);
+  border-radius: 999px;
+  margin: 0 auto;
+}
+
+/* Menú en móvil: por defecto oculto */
+.nav{
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 62px; /* baja debajo del header */
+  width: min(260px, 90vw);
+
+  flex-direction: column;
+  gap: 6px;
+
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(11, 15, 26, .95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.45);
+}
+
+/* Cuando esté abierto */
+.nav.is-open{
+  display: flex;
+}
+
+.nav a{
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: rgba(233,238,252,.85);
+}
+
+.nav a:hover,
+.nav a:focus-visible{
+  outline: none;
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+}
+
+.nav-cta{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.04);
+}
+
+/* En tablet/desktop: menú horizontal y botón desaparece */
+@media (min-width: 720px){
+  .nav-toggle{
+    display: none;
+  }
+
+  .nav{
+    display: flex;
+    position: static;
+    width: auto;
+    flex-direction: row;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+}
